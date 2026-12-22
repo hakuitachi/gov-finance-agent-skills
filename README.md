@@ -134,6 +134,10 @@ LICENSE                        MIT
 
 These skills are for agents that run queries on demand. If a bid team instead wants a ready-made daily email of EU software and IT tenders (CPV 722\*) with relevance scores, budgets and deadlines, [EuroBid Radar](https://eurobid-radar.vercel.app/) sends a workday digest at 07:30 CET from the official EU TED API v3. It offers a 7-day free trial with no credit card required.
 
+## Hosted SEC Form D funding brief without setup
+
+If a sales, recruiting or investment team wants a ready-made daily email of SEC Form D and D/A filings, with operating companies separated from pooled funds, [FormD Pulse](https://formd-pulse-daily.vercel.app/) sends a workday brief at 7:30 AM ET from official SEC EDGAR data. It offers a 7-day free trial with no credit card required.
+
 ## Privacy and compliance
 
 - All data comes from official public APIs and open-data feeds; no login-only pages are accessed.
