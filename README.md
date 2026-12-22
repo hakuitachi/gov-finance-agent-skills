@@ -1,0 +1,134 @@
+# Government Tenders, Corporate Filings & Academic Research Skills for AI Agents
+
+Agent Skills that let Claude Code, Cursor, OpenAI Codex, and other MCP-capable agents search and monitor **EU TED tenders, UK public tenders, SEC Form D funding filings, French BODACC company events, and academic literature** (OpenAlex, PubMed, arXiv).
+
+Every Actor behind these skills reads **official public data sources** (TED Search API, UK Find a Tender / Contracts Finder, SEC EDGAR, BODACC open data, OpenAlex / PubMed / arXiv) and removes personal contact details before saving results. The skills connect to the Actors through the official **Apify MCP Server**; the Actors are pay-per-event, so each run is billed to the Apify account (or prepaid token) that authenticates the MCP connection.
+
+## Actors covered
+
+| Skill | Actor | What it does | Official data source | Pay-per-event pricing (USD) |
+| --- | --- | --- | --- | --- |
+| [eu-ted-tender-monitor](skills/eu-ted-tender-monitor/SKILL.md) | [EU TED Tender Search & Change Monitor](https://apify.com/hakuitachi/eu-ted-tender-change-monitor) | Search EU procurement notices; track deadline, value, corrigendum and award changes | EU Tenders Electronic Daily (TED) Search API | `actor-start` 0.005 · `tender-notice` 0.004 · `change-event` 0.01 |
+| [uk-tenders-monitor](skills/uk-tenders-monitor/SKILL.md) | [UK Tenders & Awards Change Monitor](https://apify.com/hakuitachi/uk-tenders-change-monitor) | Search UK notices and awards; return only new or changed notices in monitor mode | Find a Tender Service, Contracts Finder (OCDS) | `actor-start` 0.005 · `tender-notice` 0.005 · `change-event` 0.01 |
+| [sec-form-d-funding](skills/sec-form-d-funding/SKILL.md) | [SEC Form D Startup Funding Monitor](https://apify.com/hakuitachi/sec-form-d-funding-monitor) | Company-level startup funding events from Form D and Form D/A | SEC EDGAR | `actor-start` 0.005 · `form-d-filing` 0.005 · `form-d-amendment` 0.008 |
+| [france-company-events](skills/france-company-events/SKILL.md) | [French Company Registry & BODACC Legal Events Monitor](https://apify.com/hakuitachi/france-company-events-monitor) | French legal-entity events (creation, sale, insolvency, liquidation, accounts filing…), optional company enrichment | BODACC open data, official French company search (SIRENE / RNE) | `actor-start` 0.005 · `company-event` 0.005 · `insolvency-event` 0.008 · `company-enriched` 0.008 |
+| [academic-literature-search](skills/academic-literature-search/SKILL.md) | [Academic Literature MCP (OpenAlex + PubMed + arXiv)](https://apify.com/hakuitachi/academic-literature-mcp) | One deduplicated paper list across three catalogs; DOI lookup; recent preprints | OpenAlex, PubMed (NCBI), arXiv | `actor-start` 0.005 · `tool-call` 0.02 |
+
+Prices are the live Apify Store pay-per-event prices as of 2026-12-22 and can change; the Store listing is authoritative. Platform usage (compute) is billed separately by Apify under its own terms.
+
+## One-click install prompt
+
+Paste this into Claude Code, Codex, Cursor, or any agent that can edit its own MCP config:
+
+```text
+Install the gov-finance-agent-skills from https://github.com/hakuitachi/gov-finance-agent-skills:
+1. Clone the repo (or download it) and copy SKILL.md and the skills/ folder into my skills directory
+   (Claude Code: .claude/skills/gov-finance-agent-skills/ ; Codex: ~/.codex/skills/gov-finance-agent-skills/ ; Cursor: .cursor/skills/ or the project skills folder).
+2. Add the Apify MCP server to my MCP configuration using the template for this client in clients/ of that repo.
+   Read my Apify API token from the APIFY_TOKEN environment variable; never print it or write it into a committed file.
+3. Confirm the server lists the hakuitachi Actors, then read the matching skill before calling any Actor.
+```
+
+You need an Apify account and API token (Apify Console → Settings → API & Integrations), or you can sign in with OAuth where your client supports it.
+
+## MCP configuration
+
+The Apify MCP Server is loaded with the five Actors as dedicated tools using the documented `tools` parameter. Tool names are `{username}--{actor-name}`, for example `hakuitachi--eu-ted-tender-change-monitor`. The older `actors` parameter / `--actors` flag still works and is merged into `tools`.
+
+Server URL used below:
+
+```text
+https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/uk-tenders-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/france-company-events-monitor,hakuitachi/academic-literature-mcp
+```
+
+### Claude Code
+
+```bash
+export APIFY_TOKEN=...   # your token, kept in your shell environment
+claude mcp add --transport http apify "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/uk-tenders-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/france-company-events-monitor,hakuitachi/academic-literature-mcp" \
+  --header "Authorization: Bearer ${APIFY_TOKEN}"
+```
+
+Or commit `.mcp.json` in the project (see [clients/claude-code/mcp.json](clients/claude-code/mcp.json)):
+
+```json
+{
+  "mcpServers": {
+    "apify": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/uk-tenders-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/france-company-events-monitor,hakuitachi/academic-literature-mcp",
+      "headers": { "Authorization": "Bearer ${APIFY_TOKEN}" }
+    }
+  }
+}
+```
+
+### Cursor
+
+Project file `.cursor/mcp.json` (see [clients/cursor/mcp.json](clients/cursor/mcp.json)):
+
+```json
+{
+  "mcpServers": {
+    "apify": {
+      "url": "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/uk-tenders-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/france-company-events-monitor,hakuitachi/academic-literature-mcp",
+      "headers": { "Authorization": "Bearer ${env:APIFY_TOKEN}" }
+    }
+  }
+}
+```
+
+### OpenAI Codex
+
+`~/.codex/config.toml` (see [clients/codex/config.toml](clients/codex/config.toml)):
+
+```toml
+[mcp_servers.apify]
+url = "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/uk-tenders-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/france-company-events-monitor,hakuitachi/academic-literature-mcp"
+bearer_token_env_var = "APIFY_TOKEN"
+```
+
+### Generic MCP clients
+
+Streamable HTTP with a Bearer header, or local stdio:
+
+```json
+{
+  "mcpServers": {
+    "apify-stdio": {
+      "command": "npx",
+      "args": ["-y", "@apify/actors-mcp-server", "--tools", "hakuitachi/eu-ted-tender-change-monitor,hakuitachi/uk-tenders-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/france-company-events-monitor,hakuitachi/academic-literature-mcp"],
+      "env": { "APIFY_TOKEN": "<APIFY_TOKEN>" }
+    }
+  }
+}
+```
+
+More detail: [clients/](clients/). Clients that support OAuth can use `https://mcp.apify.com` without a token in the config and sign in on first connection.
+
+### How results come back
+
+Through the MCP server, an Actor tool (or `call-actor`) returns the run status and storage IDs, not the rows. Read the rows with `get-dataset-items` using the `datasetId` from the run. Pass run limits such as `maxTotalChargeUsd` in `callOptions`, not in the Actor input.
+
+## Repository layout
+
+```text
+SKILL.md                       router skill that points to the five domain skills
+skills/<skill-name>/SKILL.md   one skill per Actor, with verified input fields
+clients/<client>/              MCP config template + install notes per client
+LICENSE                        MIT
+```
+
+## Hosted EU TED alerts without setup
+
+These skills are for agents that run queries on demand. If a bid team instead wants a ready-made daily email of EU software and IT tenders (CPV 722\*) with relevance scores, budgets and deadlines, [EuroBid Radar](https://eurobid-radar.vercel.app/) sends a workday digest at 07:30 CET from the official EU TED API v3. It offers a 7-day free trial with no credit card required.
+
+## Privacy and compliance
+
+- All data comes from official public APIs and open-data feeds; no login-only pages are accessed.
+- The Actors drop or redact personal contact details (names of contact persons, emails, phone numbers); the French Actor also drops natural persons and sole traders.
+- Use the data within the terms of each source (for example the UK Open Government Licence) and of Apify.
+
+## License
+
+MIT © 2026 Xiang Li (hakuitachi). The Actor source code is not part of this repository.

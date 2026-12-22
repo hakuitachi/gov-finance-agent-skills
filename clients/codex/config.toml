@@ -1,0 +1,9 @@
+[mcp_servers.apify]
+url = "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/uk-tenders-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/france-company-events-monitor,hakuitachi/academic-literature-mcp"
+bearer_token_env_var = "APIFY_TOKEN"
+
+# Alternative: local stdio server (needs Node.js)
+# [mcp_servers.apify_stdio]
+# command = "npx"
+# args = ["-y", "@apify/actors-mcp-server", "--tools", "hakuitachi/eu-ted-tender-change-monitor,hakuitachi/uk-tenders-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/france-company-events-monitor,hakuitachi/academic-literature-mcp"]
+# env_vars = ["APIFY_TOKEN"]
