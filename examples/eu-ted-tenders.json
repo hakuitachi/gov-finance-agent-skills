@@ -1,0 +1,95 @@
+[
+  {
+    "record_type": "notice",
+    "publication_number": "892110-2026",
+    "title": "Poland – Lamps and light fittings – Budowa oświetlenia miejskiego w oparciu o odnawialne źródła energii na terenie miasta Tarnowskie Góry",
+    "buyer_name": "Gmina Tarnowskie Góry",
+    "buyer_country": "POL",
+    "cpv_codes": [
+      "31520000",
+      "45316100",
+      "45310000",
+      "09331200"
+    ],
+    "notice_type": "cn-standard",
+    "publication_date": "2026-12-22",
+    "submission_deadline": "2027-01-22T10:00:00+01:00",
+    "estimated_value": 3520662.96,
+    "currency": "PLN",
+    "ted_notice_url": "https://ted.europa.eu/en/notice/-/detail/892110-2026"
+  },
+  {
+    "record_type": "notice",
+    "publication_number": "892127-2026",
+    "title": "Greece – Data-processing services – Παροχή Εξειδικευμένων Μηχανογραφικών Υπηρεσιών για τον έλεγχο και την διόρθωση δεδομένων στο Τμήμα Εσόδων",
+    "buyer_name": "Δήμος Παλλήνης",
+    "buyer_country": "GRC",
+    "cpv_codes": [
+      "72310000"
+    ],
+    "notice_type": "cn-standard",
+    "publication_date": "2026-12-22",
+    "submission_deadline": "2027-02-02T15:00:00+02:00",
+    "estimated_value": 259850,
+    "currency": "EUR",
+    "ted_notice_url": "https://ted.europa.eu/en/notice/-/detail/892127-2026"
+  },
+  {
+    "record_type": "notice",
+    "publication_number": "892137-2026",
+    "title": "Germany – Post and courier services – bundesweite Beförderung und Zustellung von Briefsendungen",
+    "buyer_name": "Landeshauptstadt Dresden, GB Wirtschaft, Digitales, Personal und Sicherheit, Haupt- und Personalamt",
+    "buyer_country": "DEU",
+    "cpv_codes": [
+      "64100000",
+      "64110000",
+      "64112000"
+    ],
+    "notice_type": "cn-standard",
+    "publication_date": "2026-12-22",
+    "submission_deadline": "2027-01-12T15:00:00+01:00",
+    "estimated_value": null,
+    "currency": null,
+    "ted_notice_url": "https://ted.europa.eu/en/notice/-/detail/892137-2026"
+  },
+  {
+    "record_type": "notice",
+    "publication_number": "892133-2026",
+    "title": "Bulgaria – Food, beverages, tobacco and related products – „Доставка на хранителни продукти за нуждите на детска ясла „Осми март”, Домашен социален патронаж, Дом за пълнолетни лица с деменция с. Горско Косово, както и такива, за които Община Сухиндол е осигурила финансиране по различни проекти и програми“ по пет обособени позиции",
+    "buyer_name": "ОБЩИНА СУХИНДОЛ",
+    "buyer_country": "BGR",
+    "cpv_codes": [
+      "15000000",
+      "15100000",
+      "15500000",
+      "15300000",
+      "15800000",
+      "15810000"
+    ],
+    "notice_type": "cn-standard",
+    "publication_date": "2026-12-22",
+    "submission_deadline": "2027-01-25T23:59:59+02:00",
+    "estimated_value": 169159.61,
+    "currency": "EUR",
+    "ted_notice_url": "https://ted.europa.eu/en/notice/-/detail/892133-2026"
+  },
+  {
+    "record_type": "notice",
+    "publication_number": "892126-2026",
+    "title": "Romania – Overhaul and refurbishment work – Servicii de proiectare, asistență tehnică din partea proiectantului si execuție lucrări pentru obiectivul de investiții “RENOVARE INTEGRATA -LICEUL TEHNOLOGIC ,,CLISURA DUNARII –MOLDOVA NOUA - CORP A”",
+    "buyer_name": "ORASUL MOLDOVA NOUA (Primaria orasului Moldova Noua)",
+    "buyer_country": "ROU",
+    "cpv_codes": [
+      "45453000",
+      "45262690",
+      "71322000",
+      "71356200"
+    ],
+    "notice_type": "cn-standard",
+    "publication_date": "2026-12-22",
+    "submission_deadline": "2027-01-21T15:00:00+02:00",
+    "estimated_value": 29071186.88,
+    "currency": "RON",
+    "ted_notice_url": "https://ted.europa.eu/en/notice/-/detail/892126-2026"
+  }
+]

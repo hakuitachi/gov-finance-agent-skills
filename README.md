@@ -110,12 +110,23 @@ More detail: [clients/](clients/). Clients that support OAuth can use `https://m
 
 Through the MCP server, an Actor tool (or `call-actor`) returns the run status and storage IDs, not the rows. Read the rows with `get-dataset-items` using the `datasetId` from the run. Pass run limits such as `maxTotalChargeUsd` in `callOptions`, not in the Actor input.
 
+## Live examples
+
+[`examples/`](examples/) holds a small, curated sample of the records behind each skill (5 items per source), pulled from the same official public APIs the Actors use and stripped to organisation-level fields. Refresh or validate them with [`scripts/refresh_examples.py`](scripts/refresh_examples.py) (Python 3 standard library, no keys, no paid runs):
+
+```bash
+python3 scripts/refresh_examples.py          # fetch fresh samples
+python3 scripts/refresh_examples.py --check  # validate committed samples offline
+```
+
 ## Repository layout
 
 ```text
 SKILL.md                       router skill that points to the five domain skills
 skills/<skill-name>/SKILL.md   one skill per Actor, with verified input fields
 clients/<client>/              MCP config template + install notes per client
+examples/                      curated live samples + notes for the five sources
+scripts/refresh_examples.py    refreshes and validates examples/ (stdlib only, $0)
 LICENSE                        MIT
 ```
 

@@ -1,0 +1,48 @@
+# Live examples
+
+Small, curated samples that show the kind of records each Actor behind these skills returns.
+They are refreshed by [scripts/refresh_examples.py](../scripts/refresh_examples.py), which reads the same
+**official, keyless public APIs** the Actors use, keeps only an allow-list of fields, and costs nothing to run.
+The samples are illustrative: the Actors add monitoring, change detection, deduplication and stricter
+privacy filtering on top of these raw public records.
+
+| File | Actor | Official public source | Items | Refreshed (UTC) |
+| --- | --- | --- | --- | --- |
+| [eu-ted-tenders.json](eu-ted-tenders.json) | [eu-ted-tender-change-monitor](https://apify.com/hakuitachi/eu-ted-tender-change-monitor) | [EU TED Search API v3](https://docs.ted.europa.eu/api/index.html) | 5 | 2026-12-22T02:56:43Z |
+| [uk-tenders.json](uk-tenders.json) | [uk-tenders-change-monitor](https://apify.com/hakuitachi/uk-tenders-change-monitor) | [UK Find a Tender OCDS API](https://www.find-tender.service.gov.uk/apidocumentation) | 5 | 2026-12-22T02:56:43Z |
+| [sec-form-d.json](sec-form-d.json) | [sec-form-d-funding-monitor](https://apify.com/hakuitachi/sec-form-d-funding-monitor) | [SEC EDGAR latest Form D filings and primary_doc.xml](https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=D) | 5 | 2026-12-22T02:56:43Z |
+| [france-company-events.json](france-company-events.json) | [france-company-events-monitor](https://apify.com/hakuitachi/france-company-events-monitor) | [BODACC open data, OpenDataSoft API v2.1](https://bodacc-datadila.opendatasoft.com/explore/dataset/annonces-commerciales/) | 5 | 2026-12-22T02:56:43Z |
+| [academic-literature.json](academic-literature.json) | [academic-literature-mcp](https://apify.com/hakuitachi/academic-literature-mcp) | [OpenAlex Works API (keyless)](https://docs.openalex.org/) | 5 | 2026-12-22T02:56:43Z |
+
+## What each sample shows
+
+- **eu-ted-tenders.json**: Recent EU contract notices (notice type cn-standard) from distinct buyers, using the English title when TED provides one. Skill: [skills/eu-ted-tender-monitor/SKILL.md](../skills/eu-ted-tender-monitor/SKILL.md).
+- **uk-tenders.json**: The latest Find a Tender releases, with tender or award stage, value, deadline or award date, and winning supplier organisations. Skill: [skills/uk-tenders-monitor/SKILL.md](../skills/uk-tenders-monitor/SKILL.md).
+- **sec-form-d.json**: Recent Form D and Form D/A filings at issuer (company) level. Related-person names, addresses and phone numbers in the filing are never copied. Skill: [skills/sec-form-d-funding/SKILL.md](../skills/sec-form-d-funding/SKILL.md).
+- **france-company-events.json**: Recent BODACC announcements about legal entities only. Natural persons, sole traders, companies that restricted diffusion, street addresses and judgment free text are dropped. Skill: [skills/france-company-events/SKILL.md](../skills/france-company-events/SKILL.md).
+- **academic-literature.json**: Recent, most-cited works matching "bearing fault diagnosis" published in the last 120 days. Author names are omitted. Skill: [skills/academic-literature-search/SKILL.md](../skills/academic-literature-search/SKILL.md).
+
+## Refresh the samples
+
+```bash
+python3 scripts/refresh_examples.py          # fetch fresh samples and rewrite this folder
+python3 scripts/refresh_examples.py --check  # validate the committed files only (no network)
+```
+
+Python 3.9+ standard library only; no API keys, no Apify token and no paid runs are needed.
+
+## Get fresh data through an agent
+
+Connect the Apify MCP Server as described in the [root README](../README.md#mcp-configuration), then ask your agent, for example:
+
+```text
+Use the eu-ted-tender-monitor skill to list EU contract notices published in the last 3 days for CPV 72200000.
+```
+
+Actor runs are pay-per-event and billed to the Apify account that authenticates the MCP connection.
+
+## Privacy
+
+Samples contain organisation-level public records only: no contact persons, emails, phone numbers, street
+addresses, directors or authors. French samples keep legal entities only and drop natural persons, sole
+traders and companies that restricted diffusion of their registry data.

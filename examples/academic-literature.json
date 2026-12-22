@@ -1,0 +1,82 @@
+[
+  {
+    "title": "The Cheapest Digital Twin: A Pre-Registered Map of Twin-Native Extensions to a Frozen Single-Token Edge Encoder",
+    "year": 2026,
+    "publication_date": "2026-09-23",
+    "doi": "10.5281/zenodo.22922677",
+    "arxiv_id": null,
+    "openalex_id": "W7214067564",
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+    "work_type": "preprint",
+    "citation_count": 14,
+    "open_access": true,
+    "topic": "IoT and Edge/Fog Computing",
+    "sources_found": [
+      "openalex"
+    ]
+  },
+  {
+    "title": "A Physics-Guided Statistical Framework for Bearing Fault Diagnosis Under Unit Variability and Rotational Speed Uncertainty",
+    "year": 2026,
+    "publication_date": "2026-10-02",
+    "doi": "10.3390/machines14101140",
+    "arxiv_id": null,
+    "openalex_id": "W7215868565",
+    "venue": "Machines",
+    "work_type": "article",
+    "citation_count": 5,
+    "open_access": true,
+    "topic": "Machine Fault Diagnosis Techniques",
+    "sources_found": [
+      "openalex"
+    ]
+  },
+  {
+    "title": "When LLMs Sit Above Diagnostic Tools: Unrealized Complementarity in Industrial Fault Diagnosis",
+    "year": 2026,
+    "publication_date": "2026-10-04",
+    "doi": "10.48550/arxiv.2610.05031",
+    "arxiv_id": "2610.05031",
+    "openalex_id": "W7220670787",
+    "venue": "arXiv",
+    "work_type": "preprint",
+    "citation_count": 4,
+    "open_access": true,
+    "topic": "Fault Detection and Control Systems",
+    "sources_found": [
+      "openalex"
+    ]
+  },
+  {
+    "title": "GSR-enhanced sparse feature learning for bearing fault diagnosis under data scarcity",
+    "year": 2026,
+    "publication_date": "2026-09-04",
+    "doi": "10.1088/1361-6501/ae9be0",
+    "arxiv_id": null,
+    "openalex_id": "W7203737098",
+    "venue": "Measurement Science and Technology",
+    "work_type": "article",
+    "citation_count": 4,
+    "open_access": false,
+    "topic": "Machine Fault Diagnosis Techniques",
+    "sources_found": [
+      "openalex"
+    ]
+  },
+  {
+    "title": "A Study on Locally Runnable Large Language Models for Bearing Fault Diagnosis",
+    "year": 2026,
+    "publication_date": "2026-09-19",
+    "doi": "10.3390/computation14090220",
+    "arxiv_id": null,
+    "openalex_id": "W7213862959",
+    "venue": "Computation",
+    "work_type": "article",
+    "citation_count": 3,
+    "open_access": true,
+    "topic": "Machine Fault Diagnosis Techniques",
+    "sources_found": [
+      "openalex"
+    ]
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "source": "fts",
+    "ocid": "ocds-h6vhtk-07ce61",
+    "releaseId": "121135-2026",
+    "releaseDate": "2026-12-22T01:29:56Z",
+    "tags": [
+      "tenderUpdate"
+    ],
+    "changeType": "new",
+    "title": "Installation of \"Trim Trail\" exercise stations, College of Policing Harperley Hall",
+    "buyerName": "COLLEGE OF POLICING LIMITED",
+    "cpvCodes": [
+      "51121000"
+    ],
+    "valueAmount": 100000,
+    "currency": "GBP",
+    "tenderStatus": "active",
+    "deadline": "2027-01-15T17:00:00Z",
+    "awardDate": null,
+    "suppliers": [],
+    "noticeUrl": "https://www.find-tender.service.gov.uk/Notice/121135-2026"
+  },
+  {
+    "source": "fts",
+    "ocid": "ocds-h6vhtk-06cfd0",
+    "releaseId": "121134-2026",
+    "releaseDate": "2026-12-22T01:24:05Z",
+    "tags": [
+      "award",
+      "contract"
+    ],
+    "changeType": "award",
+    "title": "Boiler replacement works, College of Policing Ryton",
+    "buyerName": "COLLEGE OF POLICING LIMITED",
+    "cpvCodes": [
+      "42161000",
+      "44621200",
+      "45331110",
+      "50531100"
+    ],
+    "valueAmount": 86252,
+    "currency": "GBP",
+    "tenderStatus": "complete",
+    "deadline": null,
+    "awardDate": "2026-09-25T00:00:00+01:00",
+    "suppliers": [
+      "SHIELD MECHANICAL ELECTRICAL & FACILITIES SERVICES LTD"
+    ],
+    "noticeUrl": "https://www.find-tender.service.gov.uk/Notice/121134-2026"
+  },
+  {
+    "source": "fts",
+    "ocid": "ocds-h6vhtk-0510f8",
+    "releaseId": "121133-2026",
+    "releaseDate": "2026-12-21T23:34:31Z",
+    "tags": [
+      "award",
+      "contract"
+    ],
+    "changeType": "award",
+    "title": "Space Technology Solutions",
+    "buyerName": "Crown Commercial Service",
+    "cpvCodes": [],
+    "valueAmount": null,
+    "currency": null,
+    "tenderStatus": null,
+    "deadline": null,
+    "awardDate": null,
+    "suppliers": [
+      "ICEYE INFORMATION SOLUTIONS UK LTD"
+    ],
+    "noticeUrl": "https://www.find-tender.service.gov.uk/Notice/121133-2026"
+  },
+  {
+    "source": "fts",
+    "ocid": "ocds-h6vhtk-06dc56",
+    "releaseId": "121131-2026",
+    "releaseDate": "2026-12-21T23:15:17Z",
+    "tags": [
+      "awardUpdate",
+      "contractUpdate"
+    ],
+    "changeType": "new",
+    "title": "Invitation to Tender for Vehicle Leasing Windsor",
+    "buyerName": "The Crown Estate",
+    "cpvCodes": [
+      "34100000",
+      "34114000",
+      "50111100",
+      "50111000"
+    ],
+    "valueAmount": 1264461.08,
+    "currency": "GBP",
+    "tenderStatus": "complete",
+    "deadline": null,
+    "awardDate": "2026-12-17T00:00:00+00:00",
+    "suppliers": [
+      "Limesquare Vehicle Rental Limited"
+    ],
+    "noticeUrl": "https://www.find-tender.service.gov.uk/Notice/121131-2026"
+  },
+  {
+    "source": "fts",
+    "ocid": "ocds-h6vhtk-07d854",
+    "releaseId": "121130-2026",
+    "releaseDate": "2026-12-21T22:19:40Z",
+    "tags": [
+      "planning"
+    ],
+    "changeType": "new",
+    "title": "First Aid and Pharmaceuticals",
+    "buyerName": "BlueLight Commercial Limited",
+    "cpvCodes": [
+      "33140000",
+      "33000000",
+      "33600000",
+      "33141623"
+    ],
+    "valueAmount": null,
+    "currency": null,
+    "tenderStatus": "planning",
+    "deadline": null,
+    "awardDate": null,
+    "suppliers": [],
+    "noticeUrl": "https://www.find-tender.service.gov.uk/Notice/121130-2026"
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "eventId": "A202602442739",
+    "source": "bodacc",
+    "eventType": "liquidation",
+    "publicationDate": "2026-12-20",
+    "department": "24",
+    "siren": "791347198",
+    "companyName": "RM DU PONTEIX",
+    "legalForm": "Société à responsabilité limitée",
+    "postcode": "24750",
+    "city": "Boulazac Isle Manoire"
+  },
+  {
+    "eventId": "A202602442733",
+    "source": "bodacc",
+    "eventType": "insolvency_opening",
+    "publicationDate": "2026-12-20",
+    "department": "24",
+    "siren": "980837157",
+    "companyName": "EH Company",
+    "legalForm": "Société par actions simplifiée",
+    "postcode": "24000",
+    "city": "Périgueux"
+  },
+  {
+    "eventId": "A202602443079",
+    "source": "bodacc",
+    "eventType": "insolvency_judgment",
+    "publicationDate": "2026-12-20",
+    "department": "75",
+    "siren": "532587300",
+    "companyName": "PLAN B HABITAT",
+    "legalForm": "Société à responsabilité limitée",
+    "postcode": "75015",
+    "city": "Paris"
+  },
+  {
+    "eventId": "A20260244534",
+    "source": "bodacc",
+    "eventType": "creation",
+    "publicationDate": "2026-12-20",
+    "department": "26",
+    "siren": "134259225",
+    "companyName": "REY A",
+    "legalForm": "Société Civile Immobilière",
+    "postcode": "26600",
+    "city": "La Roche-de-Glun"
+  },
+  {
+    "eventId": "B202602449",
+    "source": "bodacc",
+    "eventType": "modification",
+    "publicationDate": "2026-12-20",
+    "department": "02",
+    "siren": "383606142",
+    "companyName": "EUROTRUIE",
+    "legalForm": "Société anonyme",
+    "postcode": "02420",
+    "city": "Gouy"
+  }
+]
