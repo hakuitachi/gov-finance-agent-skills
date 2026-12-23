@@ -138,6 +138,20 @@ These skills are for agents that run queries on demand. If a bid team instead wa
 
 If a sales, recruiting or investment team wants a ready-made daily email of SEC Form D and D/A filings, with operating companies separated from pooled funds, [FormD Pulse](https://formd-pulse-daily.vercel.app/) sends a workday brief at 7:30 AM ET from official SEC EDGAR data. It offers a 7-day free trial with no credit card required.
 
+## Guides
+
+Step-by-step guides for each data source covered by these skills:
+
+- All EuroBid Radar guides: https://eurobid-radar.vercel.app/guides/
+- EU TED software and IT tender alerts (CPV 722): https://eurobid-radar.vercel.app/guides/eu-ted-cpv-722-software-tender-alerts/
+- UK public tenders and awards (Find a Tender, Contracts Finder): https://eurobid-radar.vercel.app/guides/uk-find-a-tender-contracts-finder-monitoring/
+- French company registry and BODACC legal events: https://eurobid-radar.vercel.app/guides/french-company-registry-bodacc-monitoring/
+- Deduplicated literature search across OpenAlex, PubMed and arXiv: https://eurobid-radar.vercel.app/guides/deduplicated-literature-search-openalex-pubmed-arxiv/
+- MCP servers and agent skills for government, finance and academic research: https://eurobid-radar.vercel.app/guides/mcp-servers-agent-skills-gov-finance-research/
+- All FormD Pulse guides: https://formd-pulse-daily.vercel.app/guides/
+- Tracking SEC Form D filings without PitchBook: https://formd-pulse-daily.vercel.app/guides/track-sec-form-d-without-pitchbook/
+- Form D vs Form D/A, operating companies vs funds: https://formd-pulse-daily.vercel.app/guides/form-d-vs-form-d-a-operating-companies-vs-funds/
+
 ## Privacy and compliance
 
 - All data comes from official public APIs and open-data feeds; no login-only pages are accessed.
