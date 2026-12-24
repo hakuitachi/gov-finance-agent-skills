@@ -152,6 +152,10 @@ Step-by-step guides for each data source covered by these skills:
 - Tracking SEC Form D filings without PitchBook: https://formd-pulse-daily.vercel.app/guides/track-sec-form-d-without-pitchbook/
 - Form D vs Form D/A, operating companies vs funds: https://formd-pulse-daily.vercel.app/guides/form-d-vs-form-d-a-operating-companies-vs-funds/
 
+## Related free research kit
+
+For researchers who use Claude Code, Cursor, or OpenAI Codex and want structured checks before submitting a paper, the free [Reviewer-Grade AI Research Agent Kit](https://autoresearch.me/research-agent-kit/) includes 14 SKILL.md protocols, 6 Python verification scripts, 4 editorial rubrics, and 8 eval checks. The same kit is mirrored at [hakuitachi/autoresearch-me-research-agent-kit](https://github.com/hakuitachi/autoresearch-me-research-agent-kit). It is free for personal and research-group use and needs no account. AutoResearch (https://autoresearch.me) is not affiliated with karpathy/autoresearch.
+
 ## Privacy and compliance
 
 - All data comes from official public APIs and open-data feeds; no login-only pages are accessed.
