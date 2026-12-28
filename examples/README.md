@@ -22,6 +22,14 @@ privacy filtering on top of these raw public records.
 - **france-company-events.json**: Recent BODACC announcements about legal entities only. Natural persons, sole traders, companies that restricted diffusion, street addresses and judgment free text are dropped. Skill: [skills/france-company-events/SKILL.md](../skills/france-company-events/SKILL.md).
 - **academic-literature.json**: Recent, most-cited works matching "bearing fault diagnosis" published in the last 120 days. Author names are omitted. Skill: [skills/academic-literature-search/SKILL.md](../skills/academic-literature-search/SKILL.md).
 
+## Literature-review seed search
+
+[literature-review-search.md](literature-review-search.md) is a worked example that starts from one review
+question (how retrieval-augmented generation systems are evaluated), queries PubMed, arXiv and Crossref,
+deduplicates by DOI and title, screens titles, and turns the result into a reading list ready to copy into a
+literature review matrix. It links the spreadsheet used for that step. Rebuild the merged records with
+[literature-review-search/build_seed_list.py](literature-review-search/build_seed_list.py) (standard library, no keys, no paid runs).
+
 ## Refresh the samples
 
 ```bash
