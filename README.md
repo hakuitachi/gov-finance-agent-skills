@@ -141,6 +141,10 @@ LICENSE                        MIT
 
 These skills are for agents that run queries on demand. If a bid team instead wants a ready-made daily email of EU software and IT tenders (CPV 722\*) with relevance scores, budgets and deadlines, [EuroBid Radar](https://eurobid-radar.vercel.app/?utm_source=github&utm_campaign=gov-finance-agent-skills) sends a workday digest at 07:30 CET from the official EU TED API v3. It offers a 7-day free trial with no credit card required.
 
+## Literature review spreadsheet
+
+The [literature review matrix example](examples/literature-review-matrix.md) turns the 22 screened papers from the seed search into rows with blank extraction columns. If you want that layout already built, the [Literature Review Matrix & Research Reading Tracker](https://draftledger.store/products/literature-review-matrix?utm_source=github&utm_campaign=gov-finance-agent-skills) ($19, one-time, Excel and Google Sheets) has a reading list, a one-row-per-paper matrix and theme counts. It is published by Draft & Ledger, the same publisher as this repository's maintainer.
+
 ## Hosted SEC Form D funding brief without setup
 
 If a sales, recruiting or investment team wants a ready-made daily email of SEC Form D and D/A filings, with operating companies separated from pooled funds, [FormD Pulse](https://formd-pulse-daily.vercel.app/?utm_source=github&utm_campaign=gov-finance-agent-skills) sends a workday brief at 7:30 AM ET from official SEC EDGAR data. It offers a 7-day free trial with no credit card required.
