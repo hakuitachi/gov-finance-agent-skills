@@ -30,6 +30,13 @@ deduplicates by DOI and title, screens titles, and turns the result into a readi
 literature review matrix. It links the spreadsheet used for that step. Rebuild the merged records with
 [literature-review-search/build_seed_list.py](literature-review-search/build_seed_list.py) (standard library, no keys, no paid runs).
 
+## EU software tender shortlist
+
+[eu-software-tender-shortlist.md](eu-software-tender-shortlist.md) is a worked example for bid teams: one week of
+EU contract notices matching CPV 722*, cleaned to notices whose CPV codes are all IT or software, with passed
+deadlines dropped and the rest sorted by submission deadline. Rebuild it with
+[eu-software-tender-shortlist/ted_shortlist.py](eu-software-tender-shortlist/ted_shortlist.py) (standard library, no keys, no paid runs).
+
 ## Refresh the samples
 
 ```bash

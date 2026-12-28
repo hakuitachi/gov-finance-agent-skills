@@ -119,13 +119,18 @@ python3 scripts/refresh_examples.py          # fetch fresh samples
 python3 scripts/refresh_examples.py --check  # validate committed samples offline
 ```
 
+Two worked examples go further than the raw samples:
+
+- [Literature-review seed search](examples/literature-review-search.md): one review question searched in PubMed, arXiv and Crossref, deduplicated by DOI and title, screened, and turned into a reading list for a literature review matrix.
+- [EU software tender shortlist from TED](examples/eu-software-tender-shortlist.md): one week of CPV 722* contract notices cleaned to IT-only notices with open deadlines, sorted by submission deadline.
+
 ## Repository layout
 
 ```text
 SKILL.md                       router skill that points to the five domain skills
 skills/<skill-name>/SKILL.md   one skill per Actor, with verified input fields
 clients/<client>/              MCP config template + install notes per client
-examples/                      curated live samples + notes for the five sources
+examples/                      curated live samples + notes for the five sources, plus two worked examples
 scripts/refresh_examples.py    refreshes and validates examples/ (stdlib only, $0)
 LICENSE                        MIT
 ```
