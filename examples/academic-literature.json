@@ -24,7 +24,7 @@
     "openalex_id": "W7215868565",
     "venue": "Machines",
     "work_type": "article",
-    "citation_count": 5,
+    "citation_count": 6,
     "open_access": true,
     "topic": "Machine Fault Diagnosis Techniques",
     "sources_found": [
@@ -64,16 +64,16 @@
     ]
   },
   {
-    "title": "A Study on Locally Runnable Large Language Models for Bearing Fault Diagnosis",
+    "title": "Physics-guided adaptive asymmetric wavelet and compact time-frequency representation for single-source cross-condition fault diagnosis of rotating machinery",
     "year": 2026,
-    "publication_date": "2026-09-19",
-    "doi": "10.3390/computation14090220",
+    "publication_date": "2026-09-01",
+    "doi": "10.1016/j.engappai.2026.116141",
     "arxiv_id": null,
-    "openalex_id": "W7213862959",
-    "venue": "Computation",
+    "openalex_id": "W7204943824",
+    "venue": "Engineering Applications of Artificial Intelligence",
     "work_type": "article",
-    "citation_count": 3,
-    "open_access": true,
+    "citation_count": 4,
+    "open_access": false,
     "topic": "Machine Fault Diagnosis Techniques",
     "sources_found": [
       "openalex"

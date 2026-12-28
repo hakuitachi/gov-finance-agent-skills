@@ -8,11 +8,11 @@ privacy filtering on top of these raw public records.
 
 | File | Actor | Official public source | Items | Refreshed (UTC) |
 | --- | --- | --- | --- | --- |
-| [eu-ted-tenders.json](eu-ted-tenders.json) | [eu-ted-tender-change-monitor](https://apify.com/hakuitachi/eu-ted-tender-change-monitor) | [EU TED Search API v3](https://docs.ted.europa.eu/api/index.html) | 5 | 2026-12-22T02:56:43Z |
-| [uk-tenders.json](uk-tenders.json) | [uk-tenders-change-monitor](https://apify.com/hakuitachi/uk-tenders-change-monitor) | [UK Find a Tender OCDS API](https://www.find-tender.service.gov.uk/apidocumentation) | 5 | 2026-12-22T02:56:43Z |
-| [sec-form-d.json](sec-form-d.json) | [sec-form-d-funding-monitor](https://apify.com/hakuitachi/sec-form-d-funding-monitor) | [SEC EDGAR latest Form D filings and primary_doc.xml](https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=D) | 5 | 2026-12-22T02:56:43Z |
-| [france-company-events.json](france-company-events.json) | [france-company-events-monitor](https://apify.com/hakuitachi/france-company-events-monitor) | [BODACC open data, OpenDataSoft API v2.1](https://bodacc-datadila.opendatasoft.com/explore/dataset/annonces-commerciales/) | 5 | 2026-12-22T02:56:43Z |
-| [academic-literature.json](academic-literature.json) | [academic-literature-mcp](https://apify.com/hakuitachi/academic-literature-mcp) | [OpenAlex Works API (keyless)](https://docs.openalex.org/) | 5 | 2026-12-22T02:56:43Z |
+| [eu-ted-tenders.json](eu-ted-tenders.json) | [eu-ted-tender-change-monitor](https://apify.com/hakuitachi/eu-ted-tender-change-monitor) | [EU TED Search API v3](https://docs.ted.europa.eu/api/index.html) | 5 | 2026-12-28T03:31:56Z |
+| [uk-tenders.json](uk-tenders.json) | [uk-tenders-change-monitor](https://apify.com/hakuitachi/uk-tenders-change-monitor) | [UK Find a Tender OCDS API](https://www.find-tender.service.gov.uk/apidocumentation) | 5 | 2026-12-28T03:31:56Z |
+| [sec-form-d.json](sec-form-d.json) | [sec-form-d-funding-monitor](https://apify.com/hakuitachi/sec-form-d-funding-monitor) | [SEC EDGAR latest Form D filings and primary_doc.xml](https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=D) | 5 | 2026-12-28T03:31:56Z |
+| [france-company-events.json](france-company-events.json) | [france-company-events-monitor](https://apify.com/hakuitachi/france-company-events-monitor) | [BODACC open data, OpenDataSoft API v2.1](https://bodacc-datadila.opendatasoft.com/explore/dataset/annonces-commerciales/) | 5 | 2026-12-28T03:31:56Z |
+| [academic-literature.json](academic-literature.json) | [academic-literature-mcp](https://apify.com/hakuitachi/academic-literature-mcp) | [OpenAlex Works API (keyless)](https://docs.openalex.org/) | 5 | 2026-12-28T03:31:56Z |
 
 ## What each sample shows
 

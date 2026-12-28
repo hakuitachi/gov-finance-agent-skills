@@ -1,128 +1,128 @@
 [
   {
     "source": "fts",
-    "ocid": "ocds-h6vhtk-07ce61",
-    "releaseId": "121135-2026",
-    "releaseDate": "2026-12-22T01:29:56Z",
+    "ocid": "ocds-h6vhtk-07db36",
+    "releaseId": "122420-2026",
+    "releaseDate": "2026-12-27T18:09:43Z",
+    "tags": [
+      "award",
+      "contract"
+    ],
+    "changeType": "award",
+    "title": "Phase 3 Resilience Risk Assessments: Arcadis",
+    "buyerName": "The Mayor and Commonalty and Citizens of the City of London",
+    "cpvCodes": [
+      "90713000"
+    ],
+    "valueAmount": null,
+    "currency": null,
+    "tenderStatus": "complete",
+    "deadline": null,
+    "awardDate": null,
+    "suppliers": [
+      "Arcadis Consulting (UK) Limited"
+    ],
+    "noticeUrl": "https://www.find-tender.service.gov.uk/Notice/122420-2026"
+  },
+  {
+    "source": "fts",
+    "ocid": "ocds-h6vhtk-07c3bb",
+    "releaseId": "122419-2026",
+    "releaseDate": "2026-12-27T17:05:06Z",
+    "tags": [
+      "award",
+      "contract"
+    ],
+    "changeType": "award",
+    "title": "Event Management Services Framework for British Council in Indonesia",
+    "buyerName": "British Council",
+    "cpvCodes": [
+      "79952000"
+    ],
+    "valueAmount": 67510.0,
+    "currency": "GBP",
+    "tenderStatus": "complete",
+    "deadline": null,
+    "awardDate": "2026-12-22T00:00:00Z",
+    "suppliers": [
+      "PT Werkudara Nirwana Sakti",
+      "PT Multi Taruna Sejati"
+    ],
+    "noticeUrl": "https://www.find-tender.service.gov.uk/Notice/122419-2026"
+  },
+  {
+    "source": "fts",
+    "ocid": "ocds-h6vhtk-07d11f",
+    "releaseId": "122418-2026",
+    "releaseDate": "2026-12-24T21:05:37Z",
     "tags": [
       "tenderUpdate"
     ],
     "changeType": "new",
-    "title": "Installation of \"Trim Trail\" exercise stations, College of Policing Harperley Hall",
-    "buyerName": "COLLEGE OF POLICING LIMITED",
+    "title": "Maldon Town Council - Grounds Maintenance and Floral Displays Contract 2027-2030",
+    "buyerName": "Maldon Town Council",
     "cpvCodes": [
-      "51121000"
+      "77314000"
     ],
-    "valueAmount": 100000,
+    "valueAmount": 315000,
     "currency": "GBP",
     "tenderStatus": "active",
-    "deadline": "2027-01-15T17:00:00Z",
+    "deadline": "2027-01-15T12:00:00Z",
     "awardDate": null,
     "suppliers": [],
-    "noticeUrl": "https://www.find-tender.service.gov.uk/Notice/121135-2026"
+    "noticeUrl": "https://www.find-tender.service.gov.uk/Notice/122418-2026"
   },
   {
     "source": "fts",
-    "ocid": "ocds-h6vhtk-06cfd0",
-    "releaseId": "121134-2026",
-    "releaseDate": "2026-12-22T01:24:05Z",
+    "ocid": "ocds-h6vhtk-06de70",
+    "releaseId": "122417-2026",
+    "releaseDate": "2026-12-24T18:06:16Z",
     "tags": [
       "award",
       "contract"
     ],
     "changeType": "award",
-    "title": "Boiler replacement works, College of Policing Ryton",
-    "buyerName": "COLLEGE OF POLICING LIMITED",
+    "title": "Managed Service Desk & Infrastructure Management",
+    "buyerName": "Watford Borough Council",
     "cpvCodes": [
-      "42161000",
-      "44621200",
-      "45331110",
-      "50531100"
+      "72000000",
+      "72250000",
+      "72253000",
+      "72253100"
     ],
-    "valueAmount": 86252,
-    "currency": "GBP",
+    "valueAmount": null,
+    "currency": null,
     "tenderStatus": "complete",
     "deadline": null,
-    "awardDate": "2026-09-25T00:00:00+01:00",
+    "awardDate": null,
     "suppliers": [
-      "SHIELD MECHANICAL ELECTRICAL & FACILITIES SERVICES LTD"
+      "LITTLE FISH (UK) LIMITED"
     ],
-    "noticeUrl": "https://www.find-tender.service.gov.uk/Notice/121134-2026"
+    "noticeUrl": "https://www.find-tender.service.gov.uk/Notice/122417-2026"
   },
   {
     "source": "fts",
-    "ocid": "ocds-h6vhtk-0510f8",
-    "releaseId": "121133-2026",
-    "releaseDate": "2026-12-21T23:34:31Z",
+    "ocid": "ocds-h6vhtk-07db35",
+    "releaseId": "122416-2026",
+    "releaseDate": "2026-12-24T17:44:55Z",
     "tags": [
       "award",
       "contract"
     ],
     "changeType": "award",
-    "title": "Space Technology Solutions",
-    "buyerName": "Crown Commercial Service",
-    "cpvCodes": [],
+    "title": "HYBRID MAIL OFFSITE SOLUTION",
+    "buyerName": "Watford Borough Council",
+    "cpvCodes": [
+      "64110000"
+    ],
     "valueAmount": null,
     "currency": null,
-    "tenderStatus": null,
-    "deadline": null,
-    "awardDate": null,
-    "suppliers": [
-      "ICEYE INFORMATION SOLUTIONS UK LTD"
-    ],
-    "noticeUrl": "https://www.find-tender.service.gov.uk/Notice/121133-2026"
-  },
-  {
-    "source": "fts",
-    "ocid": "ocds-h6vhtk-06dc56",
-    "releaseId": "121131-2026",
-    "releaseDate": "2026-12-21T23:15:17Z",
-    "tags": [
-      "awardUpdate",
-      "contractUpdate"
-    ],
-    "changeType": "new",
-    "title": "Invitation to Tender for Vehicle Leasing Windsor",
-    "buyerName": "The Crown Estate",
-    "cpvCodes": [
-      "34100000",
-      "34114000",
-      "50111100",
-      "50111000"
-    ],
-    "valueAmount": 1264461.08,
-    "currency": "GBP",
     "tenderStatus": "complete",
     "deadline": null,
-    "awardDate": "2026-12-17T00:00:00+00:00",
-    "suppliers": [
-      "Limesquare Vehicle Rental Limited"
-    ],
-    "noticeUrl": "https://www.find-tender.service.gov.uk/Notice/121131-2026"
-  },
-  {
-    "source": "fts",
-    "ocid": "ocds-h6vhtk-07d854",
-    "releaseId": "121130-2026",
-    "releaseDate": "2026-12-21T22:19:40Z",
-    "tags": [
-      "planning"
-    ],
-    "changeType": "new",
-    "title": "First Aid and Pharmaceuticals",
-    "buyerName": "BlueLight Commercial Limited",
-    "cpvCodes": [
-      "33140000",
-      "33000000",
-      "33600000",
-      "33141623"
-    ],
-    "valueAmount": null,
-    "currency": null,
-    "tenderStatus": "planning",
-    "deadline": null,
     "awardDate": null,
-    "suppliers": [],
-    "noticeUrl": "https://www.find-tender.service.gov.uk/Notice/121130-2026"
+    "suppliers": [
+      "CFH Docmail Ltd"
+    ],
+    "noticeUrl": "https://www.find-tender.service.gov.uk/Notice/122416-2026"
   }
 ]
