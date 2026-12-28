@@ -30,6 +30,12 @@ deduplicates by DOI and title, screens titles, and turns the result into a readi
 literature review matrix. It links the spreadsheet used for that step. Rebuild the merged records with
 [literature-review-search/build_seed_list.py](literature-review-search/build_seed_list.py) (standard library, no keys, no paid runs).
 
+## Literature review matrix
+
+[literature-review-matrix.md](literature-review-matrix.md) continues the seed search. It turns the 22 screened
+papers into matrix rows in [literature-review-matrix/literature-review-matrix.csv](literature-review-matrix/literature-review-matrix.csv),
+with provisional themes from the titles and the extraction columns left blank.
+
 ## EU software tender shortlist
 
 [eu-software-tender-shortlist.md](eu-software-tender-shortlist.md) is a worked example for bid teams: one week of

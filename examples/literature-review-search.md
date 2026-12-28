@@ -84,6 +84,9 @@ If you want a ready-made spreadsheet for that step, the
 extraction matrix and theme coverage counts. It does not import records from databases, so rows are
 copied in by hand. It is published by Draft & Ledger, the same publisher as this repository's maintainer.
 
+The next step, with a CSV of all 22 papers and blank extraction columns, is
+[From a screened reading list to a literature review matrix](literature-review-matrix.md).
+
 To check the DOIs in the finished reference list before submission, see
 [CiteCheck for BibTeX](https://draftledger.store/products/citecheck-bibtex?utm_source=github&utm_campaign=gov-finance-agent-skills-literature-example).
 
