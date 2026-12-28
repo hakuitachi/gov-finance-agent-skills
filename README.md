@@ -1,3 +1,5 @@
+[简体中文](README.zh-CN.md) | English
+
 # Government Tenders, Corporate Filings & Academic Research Skills for AI Agents
 
 Agent Skills that let Claude Code, Cursor, OpenAI Codex, and other MCP-capable agents search and monitor **EU TED tenders, UK public tenders, SEC Form D funding filings, French BODACC company events, and academic literature** (OpenAlex, PubMed, arXiv).
