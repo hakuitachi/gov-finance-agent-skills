@@ -1,3 +1,5 @@
+[简体中文](literature-review-matrix.zh-CN.md) | English
+
 # From a screened reading list to a literature review matrix
 
 This worked example starts after the search. [Literature-review seed search](literature-review-search.md)

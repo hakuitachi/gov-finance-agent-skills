@@ -12,13 +12,13 @@
 - 数据来源：OpenAlex、PubMed（NCBI）、arXiv 的官方公开 API。
 - 当前按事件计费（美元）：`actor-start` 0.005，`tool-call` 0.02。一次检索、一次 DOI 查找或一次近期预印本调用，各计一次 `tool-call`。
 
-已有示例：[从筛选后的阅读清单到文献综述矩阵](examples/literature-review-matrix.md)。该示例承接[文献综述种子检索](examples/literature-review-search.md)：围绕“检索增强生成（RAG）系统如何被评估”这一问题，在去重和标题筛选后得到 **22 篇论文**，再把这 22 篇转成矩阵行。可下载的 CSV 为 [literature-review-matrix.csv](examples/literature-review-matrix/literature-review-matrix.csv)，可用 Excel、Google Sheets 或 LibreOffice 打开。
+已有示例：[从筛选后的阅读清单到文献综述矩阵](examples/literature-review-matrix.zh-CN.md)。该示例承接[文献综述种子检索](examples/literature-review-search.md)：围绕“检索增强生成（RAG）系统如何被评估”这一问题，在去重和标题筛选后得到 **22 篇论文**，再把这 22 篇转成矩阵行。可下载的 CSV 为 [literature-review-matrix.csv](examples/literature-review-matrix/literature-review-matrix.csv)，可用 Excel、Google Sheets 或 LibreOffice 打开。
 
 CSV 中已填写书目信息（paper_id、title、year、venue、doi、found_in、cited_by）、仅根据标题给出的暂定主题，以及状态 `To read`。research_question、method、data、findings、limitations、key_quote 留空，等读过论文后再填写。示例只保留书目元数据，不复制作者姓名。
 
 如果希望直接使用已经搭好的表格，可购买 [Literature Review Matrix & Research Reading Tracker](https://draftledger.store/products/literature-review-matrix?utm_source=github&utm_medium=referral&utm_campaign=gov-finance-zh)：**19 美元，一次性购买**，适用于 Excel 和 Google Sheets。它包含最多 150 篇论文的阅读清单、每篇论文一行并按 Paper ID 查找书目信息的提取矩阵，以及按主题统计论文数量的主题表。它不会从数据库导入记录，需要手工复制行。该商品由 Draft & Ledger 发布，与本仓库维护者属于同一发布方。
 
-**该商品目前为英文。** Creem 上的中文版尚未上线，请不要把它当作已有中文版。
+**该商品目前为英文。**
 
 这些技能让 Claude Code、Cursor、OpenAI Codex 以及其他支持 MCP 的智能体，检索和监测 **欧盟 TED 招标、英国公共招标、SEC Form D 融资申报、法国 BODACC 企业事件，以及学术文献**（OpenAlex、PubMed、arXiv）。
 
@@ -156,7 +156,7 @@ python3 scripts/refresh_examples.py --check  # 离线校验已提交的样本
 下面这些完整示例比原始样本更进一步：
 
 - [文献综述种子检索](examples/literature-review-search.md)：围绕一个综述问题，在 PubMed、arXiv 和 Crossref 中检索，按 DOI 和标题去重、筛选，并整理成可供文献综述矩阵使用的阅读清单。
-- [由筛选清单生成的文献综述矩阵](examples/literature-review-matrix.md)：把筛选后的 22 篇论文转成矩阵行，附可下载的 CSV、根据标题给出的暂定主题，提取列留空。
+- [由筛选清单生成的文献综述矩阵](examples/literature-review-matrix.zh-CN.md)：把筛选后的 22 篇论文转成矩阵行，附可下载的 CSV、根据标题给出的暂定主题，提取列留空。
 - [来自 TED 的欧盟软件招标候选清单](examples/eu-software-tender-shortlist.md)：把一周内 CPV 722* 的合同公告清理为仍在截止期内的 IT 类公告，并按提交截止日期排序。
 - [SEC Form D：来自 EDGAR 的新运营公司申报](https://github.com/hakuitachi/apify-b2b-mcp-n8n-starters/blob/main/examples/sec-form-d-operating-companies.md)：位于配套的 starters 仓库，列出最新的 Form D 和 Form D/A 申报，把集合投资基金和修订申报分开，并按已售金额排序。
 
@@ -177,7 +177,7 @@ LICENSE                        MIT
 
 ## 文献综述表格
 
-[文献综述矩阵示例](examples/literature-review-matrix.md) 把种子检索中筛选出的 22 篇论文转成带空白提取列的行。如果希望直接使用这一版式，[Literature Review Matrix & Research Reading Tracker](https://draftledger.store/products/literature-review-matrix?utm_source=github&utm_medium=referral&utm_campaign=gov-finance-zh)（19 美元，一次性购买，Excel 和 Google Sheets）包含阅读清单、每篇论文一行的矩阵和主题计数。该商品目前为英文。它由 Draft & Ledger 发布，与本仓库维护者属于同一发布方。
+[文献综述矩阵示例](examples/literature-review-matrix.zh-CN.md) 把种子检索中筛选出的 22 篇论文转成带空白提取列的行。如果希望直接使用这一版式，[Literature Review Matrix & Research Reading Tracker](https://draftledger.store/products/literature-review-matrix?utm_source=github&utm_medium=referral&utm_campaign=gov-finance-zh)（19 美元，一次性购买，Excel 和 Google Sheets）包含阅读清单、每篇论文一行的矩阵和主题计数。该商品目前为英文。它由 Draft & Ledger 发布，与本仓库维护者属于同一发布方。
 
 ## 无需自行搭建的 SEC Form D 融资简报
 
