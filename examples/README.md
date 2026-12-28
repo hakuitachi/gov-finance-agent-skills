@@ -61,3 +61,5 @@ Actor runs are pay-per-event and billed to the Apify account that authenticates 
 Samples contain organisation-level public records only: no contact persons, emails, phone numbers, street
 addresses, directors or authors. French samples keep legal entities only and drop natural persons, sole
 traders and companies that restricted diffusion of their registry data.
+
+[SEC Form D: new operating-company filings from EDGAR](https://github.com/hakuitachi/apify-b2b-mcp-n8n-starters/blob/main/examples/sec-form-d-operating-companies.md) is a worked example in the companion [apify-b2b-mcp-n8n-starters](https://github.com/hakuitachi/apify-b2b-mcp-n8n-starters) repository: the latest Form D and Form D/A filings, with pooled funds and amendments set aside, sorted by amount sold.

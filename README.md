@@ -119,10 +119,11 @@ python3 scripts/refresh_examples.py          # fetch fresh samples
 python3 scripts/refresh_examples.py --check  # validate committed samples offline
 ```
 
-Two worked examples go further than the raw samples:
+These worked examples go further than the raw samples:
 
 - [Literature-review seed search](examples/literature-review-search.md): one review question searched in PubMed, arXiv and Crossref, deduplicated by DOI and title, screened, and turned into a reading list for a literature review matrix.
 - [EU software tender shortlist from TED](examples/eu-software-tender-shortlist.md): one week of CPV 722* contract notices cleaned to IT-only notices with open deadlines, sorted by submission deadline.
+- [SEC Form D: new operating-company filings from EDGAR](https://github.com/hakuitachi/apify-b2b-mcp-n8n-starters/blob/main/examples/sec-form-d-operating-companies.md): in the companion starters repository, the latest Form D and Form D/A filings with pooled funds and amendments set aside, sorted by amount sold.
 
 ## Repository layout
 
