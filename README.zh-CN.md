@@ -20,7 +20,7 @@ CSV 中已填写书目信息（paper_id、title、year、venue、doi、found_in�
 
 **该商品目前为英文。**
 
-这些技能让 Claude Code、Cursor、OpenAI Codex 以及其他支持 MCP 的智能体，检索和监测 **欧盟 TED 招标、英国公共招标、SEC Form D 融资申报、法国 BODACC 企业事件，以及学术文献**（OpenAlex、PubMed、arXiv）。
+这些技能让 Claude Code、Cursor、OpenAI Codex 以及其他支持 MCP 的智能体，检索和监测 **欧盟 TED 招标、英国公共招标、SEC Form D 融资申报、法国 BODACC 企业事件，以及学术文献**（OpenAlex、Crossref、PubMed、arXiv）。
 
 这些技能背后的每个 Actor 都读取**官方公开数据源**（TED Search API、英国 Find a Tender / Contracts Finder、SEC EDGAR、BODACC 开放数据、OpenAlex / PubMed / arXiv），并在保存结果前去除个人联系方式。技能通过官方 **Apify MCP Server** 连接这些 Actor。Actor 按事件计费，每次运行记在用于认证 MCP 连接的 Apify 账户（或预付 token）上。
 
@@ -28,11 +28,11 @@ CSV 中已填写书目信息（paper_id、title、year、venue、doi、found_in�
 
 | 技能 | Actor | 作用 | 官方数据源 | 按事件计费（美元） |
 | --- | --- | --- | --- | --- |
-| [academic-literature-search](skills/academic-literature-search/SKILL.md) | [Academic Literature MCP (OpenAlex + PubMed + arXiv)](https://apify.com/hakuitachi/academic-literature-mcp) | 跨三个目录得到一份去重论文列表；按 DOI 查找；列出近期预印本 | OpenAlex、PubMed（NCBI）、arXiv | `actor-start` 0.005 · `tool-call` 0.02 |
+| [academic-literature-search](skills/academic-literature-search/SKILL.md) | [Academic Literature MCP (OpenAlex + PubMed + arXiv)](https://apify.com/hakuitachi/academic-literature-mcp) | 跨三个目录得到一份去重论文列表；按 DOI 查找；列出近期预印本 | OpenAlex、PubMed（NCBI）、arXiv | `actor-start` 0.00005 · `tool-call` 0.015 · `literature-report` 0.05 (no result, no charge) |
 | [eu-ted-tender-monitor](skills/eu-ted-tender-monitor/SKILL.md) | [EU TED Tender Search & Change Monitor](https://apify.com/hakuitachi/eu-ted-tender-change-monitor) | 检索欧盟采购公告；跟踪截止日期、金额、更正和授标变化 | EU Tenders Electronic Daily (TED) Search API | `actor-start` 0.005 · `tender-notice` 0.004 · `change-event` 0.01 |
-| [uk-tenders-monitor](skills/uk-tenders-monitor/SKILL.md) | [UK Tenders & Awards Change Monitor](https://apify.com/hakuitachi/uk-tenders-change-monitor) | 检索英国公告和授标；监测模式下只返回新增或有变化的公告 | Find a Tender Service、Contracts Finder（OCDS） | `actor-start` 0.005 · `tender-notice` 0.005 · `change-event` 0.01 |
+| [uk-tenders-monitor](skills/uk-tenders-monitor/SKILL.md) | UK Tenders & Awards Change Monitor *(unlisted)* | 检索英国公告和授标；监测模式下只返回新增或有变化的公告 | Find a Tender Service、Contracts Finder（OCDS） | `actor-start` 0.005 · `tender-notice` 0.005 · `change-event` 0.01 |
 | [sec-form-d-funding](skills/sec-form-d-funding/SKILL.md) | [SEC Form D Startup Funding Monitor](https://apify.com/hakuitachi/sec-form-d-funding-monitor) | 从 Form D 和 Form D/A 得到公司层面的初创融资事件 | SEC EDGAR | `actor-start` 0.005 · `form-d-filing` 0.005 · `form-d-amendment` 0.008 |
-| [france-company-events](skills/france-company-events/SKILL.md) | [French Company Registry & BODACC Legal Events Monitor](https://apify.com/hakuitachi/france-company-events-monitor) | 法国法人事件（设立、出售、破产、清算、账目申报等），可选公司信息补充 | BODACC 开放数据、法国官方企业检索（SIRENE / RNE） | `actor-start` 0.005 · `company-event` 0.005 · `insolvency-event` 0.008 · `company-enriched` 0.008 |
+| [france-company-events](skills/france-company-events/SKILL.md) | French Company Registry & BODACC Legal Events Monitor *(unlisted)* | 法国法人事件（设立、出售、破产、清算、账目申报等），可选公司信息补充 | BODACC 开放数据、法国官方企业检索（SIRENE / RNE） | `actor-start` 0.005 · `company-event` 0.005 · `insolvency-event` 0.008 · `company-enriched` 0.008 |
 
 以上价格于 2026-12-28 通过 Apify 公开接口核对，与英文 README 所列一致，之后可能变化；以 Store 页面为准。平台用量（计算资源）由 Apify 按其自身条款另行计费。
 
@@ -72,14 +72,14 @@ Apify MCP Server 通过文档中的 `tools` 参数，把这五个 Actor 作为�
 下面使用的服务器 URL：
 
 ```text
-https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/uk-tenders-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/france-company-events-monitor,hakuitachi/academic-literature-mcp
+https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp
 ```
 
 ### Claude Code
 
 ```bash
 export APIFY_TOKEN=...   # 你的 token，保存在 shell 环境变量中
-claude mcp add --transport http apify "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/uk-tenders-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/france-company-events-monitor,hakuitachi/academic-literature-mcp" \
+claude mcp add --transport http apify "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp" \
   --header "Authorization: Bearer ${APIFY_TOKEN}"
 ```
 
@@ -90,7 +90,7 @@ claude mcp add --transport http apify "https://mcp.apify.com?tools=hakuitachi/eu
   "mcpServers": {
     "apify": {
       "type": "http",
-      "url": "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/uk-tenders-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/france-company-events-monitor,hakuitachi/academic-literature-mcp",
+      "url": "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp",
       "headers": { "Authorization": "Bearer ${APIFY_TOKEN}" }
     }
   }
@@ -105,7 +105,7 @@ claude mcp add --transport http apify "https://mcp.apify.com?tools=hakuitachi/eu
 {
   "mcpServers": {
     "apify": {
-      "url": "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/uk-tenders-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/france-company-events-monitor,hakuitachi/academic-literature-mcp",
+      "url": "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp",
       "headers": { "Authorization": "Bearer ${env:APIFY_TOKEN}" }
     }
   }
@@ -118,7 +118,7 @@ claude mcp add --transport http apify "https://mcp.apify.com?tools=hakuitachi/eu
 
 ```toml
 [mcp_servers.apify]
-url = "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/uk-tenders-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/france-company-events-monitor,hakuitachi/academic-literature-mcp"
+url = "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp"
 bearer_token_env_var = "APIFY_TOKEN"
 ```
 
@@ -131,7 +131,7 @@ bearer_token_env_var = "APIFY_TOKEN"
   "mcpServers": {
     "apify-stdio": {
       "command": "npx",
-      "args": ["-y", "@apify/actors-mcp-server", "--tools", "hakuitachi/eu-ted-tender-change-monitor,hakuitachi/uk-tenders-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/france-company-events-monitor,hakuitachi/academic-literature-mcp"],
+      "args": ["-y", "@apify/actors-mcp-server", "--tools", "hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp"],
       "env": { "APIFY_TOKEN": "<APIFY_TOKEN>" }
     }
   }
