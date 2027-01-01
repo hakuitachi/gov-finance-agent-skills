@@ -15,6 +15,7 @@ Pick the domain skill that matches the request, read it, then call the matching 
 | US startup / private funding rounds filed on SEC Form D | [skills/sec-form-d-funding/SKILL.md](skills/sec-form-d-funding/SKILL.md) | `hakuitachi--sec-form-d-funding-monitor` |
 | French company legal events: creations, sales, insolvency, liquidation, accounts | [skills/france-company-events/SKILL.md](skills/france-company-events/SKILL.md) | `hakuitachi--france-company-events-monitor` |
 | Academic papers, DOI lookup, recent preprints | [skills/academic-literature-search/SKILL.md](skills/academic-literature-search/SKILL.md) | `hakuitachi--academic-literature-mcp` |
+| US federal awarded contracts and SAM.gov opportunities | [US Federal Contracts & SAM.gov Opportunities Monitor](https://apify.com/hakuitachi/us-federal-contracts-monitor) | `hakuitachi--us-federal-contracts-monitor` |
 
 ## Shared rules
 

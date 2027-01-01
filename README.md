@@ -2,7 +2,7 @@
 
 # Government Tenders, Corporate Filings & Academic Research Skills for AI Agents
 
-Agent Skills that let Claude Code, Cursor, OpenAI Codex, and other MCP-capable agents search and monitor **EU TED tenders, UK public tenders, SEC Form D funding filings, French BODACC company events, and academic literature** (OpenAlex, Crossref, PubMed, arXiv).
+Agent Skills that let Claude Code, Cursor, OpenAI Codex, and other MCP-capable agents search and monitor **EU TED tenders, UK public tenders, SEC Form D funding filings, French BODACC company events, academic literature** (OpenAlex, Crossref, PubMed, arXiv), **and US federal contracts**.
 
 Every Actor behind these skills reads **official public data sources** (TED Search API, UK Find a Tender / Contracts Finder, SEC EDGAR, BODACC open data, OpenAlex / PubMed / arXiv) and removes personal contact details before saving results. The skills connect to the Actors through the official **Apify MCP Server**; the Actors are pay-per-event, so each run is billed to the Apify account (or prepaid token) that authenticates the MCP connection.
 
@@ -15,8 +15,9 @@ Every Actor behind these skills reads **official public data sources** (TED Sear
 | [sec-form-d-funding](skills/sec-form-d-funding/SKILL.md) | [SEC Form D Startup Funding Monitor](https://apify.com/hakuitachi/sec-form-d-funding-monitor) | Company-level startup funding events from Form D and Form D/A | SEC EDGAR | `actor-start` 0.005 · `form-d-filing` 0.005 · `form-d-amendment` 0.008 |
 | [france-company-events](skills/france-company-events/SKILL.md) | French Company Registry & BODACC Legal Events Monitor *(unlisted)* | French legal-entity events (creation, sale, insolvency, liquidation, accounts filing…), optional company enrichment | BODACC open data, official French company search (SIRENE / RNE) | `actor-start` 0.005 · `company-event` 0.005 · `insolvency-event` 0.008 · `company-enriched` 0.008 |
 | [academic-literature-search](skills/academic-literature-search/SKILL.md) | [Academic Literature MCP (OpenAlex + PubMed + arXiv)](https://apify.com/hakuitachi/academic-literature-mcp) | One deduplicated paper list across three catalogs; DOI lookup; recent preprints | OpenAlex, PubMed (NCBI), arXiv | `actor-start` 0.00005 · `tool-call` 0.015 · `literature-report` 0.05 (no result, no charge) |
+| — | [US Federal Contracts & SAM.gov Opportunities Monitor](https://apify.com/hakuitachi/us-federal-contracts-monitor) | Awarded US federal contracts from USAspending.gov without a key, plus active SAM.gov opportunities when the user supplies a free SAM.gov key | USAspending.gov, SAM.gov | `actor-start` 0.0005 · `contract-record` 0.002 · `change-event` 0.005 · `award-detail-enrichment` 0.003 (no results, no charge) |
 
-Prices are the live Apify Store pay-per-event prices as of 2026-12-22 and can change; the Store listing is authoritative. Platform usage (compute) is billed separately by Apify under its own terms.
+Prices are the live Apify Store pay-per-event prices as of 2027-01-01 and can change; the Store listing is authoritative. Platform usage (compute) is billed separately by Apify under its own terms.
 
 ## One-click install prompt
 
@@ -35,19 +36,19 @@ You need an Apify account and API token (Apify Console → Settings → API & In
 
 ## MCP configuration
 
-The Apify MCP Server is loaded with the five Actors as dedicated tools using the documented `tools` parameter. Tool names are `{username}--{actor-name}`, for example `hakuitachi--eu-ted-tender-change-monitor`. The older `actors` parameter / `--actors` flag still works and is merged into `tools`.
+The Apify MCP Server is loaded with the listed public Actors as dedicated tools using the documented `tools` parameter. Tool names are `{username}--{actor-name}`, for example `hakuitachi--eu-ted-tender-change-monitor`. The older `actors` parameter / `--actors` flag still works and is merged into `tools`.
 
 Server URL used below:
 
 ```text
-https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp
+https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp,hakuitachi/us-federal-contracts-monitor
 ```
 
 ### Claude Code
 
 ```bash
 export APIFY_TOKEN=...   # your token, kept in your shell environment
-claude mcp add --transport http apify "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp" \
+claude mcp add --transport http apify "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp,hakuitachi/us-federal-contracts-monitor" \
   --header "Authorization: Bearer ${APIFY_TOKEN}"
 ```
 
@@ -58,7 +59,7 @@ Or commit `.mcp.json` in the project (see [clients/claude-code/mcp.json](clients
   "mcpServers": {
     "apify": {
       "type": "http",
-      "url": "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp",
+      "url": "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp,hakuitachi/us-federal-contracts-monitor",
       "headers": { "Authorization": "Bearer ${APIFY_TOKEN}" }
     }
   }
@@ -73,7 +74,7 @@ Project file `.cursor/mcp.json` (see [clients/cursor/mcp.json](clients/cursor/mc
 {
   "mcpServers": {
     "apify": {
-      "url": "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp",
+      "url": "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp,hakuitachi/us-federal-contracts-monitor",
       "headers": { "Authorization": "Bearer ${env:APIFY_TOKEN}" }
     }
   }
@@ -86,7 +87,7 @@ Project file `.cursor/mcp.json` (see [clients/cursor/mcp.json](clients/cursor/mc
 
 ```toml
 [mcp_servers.apify]
-url = "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp"
+url = "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp,hakuitachi/us-federal-contracts-monitor"
 bearer_token_env_var = "APIFY_TOKEN"
 ```
 
@@ -99,7 +100,7 @@ Streamable HTTP with a Bearer header, or local stdio:
   "mcpServers": {
     "apify-stdio": {
       "command": "npx",
-      "args": ["-y", "@apify/actors-mcp-server", "--tools", "hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp"],
+      "args": ["-y", "@apify/actors-mcp-server", "--tools", "hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp,hakuitachi/us-federal-contracts-monitor"],
       "env": { "APIFY_TOKEN": "<APIFY_TOKEN>" }
     }
   }

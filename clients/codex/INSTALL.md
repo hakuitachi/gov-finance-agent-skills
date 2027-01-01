@@ -6,7 +6,7 @@
 3. Copy the repository's `SKILL.md` and `skills/` folder into `~/.codex/skills/gov-finance-agent-skills/`.
 4. Run `codex mcp list` to confirm the server is configured.
 
-Local stdio alternative: `codex mcp add apify --env APIFY_TOKEN=$APIFY_TOKEN -- npx -y @apify/actors-mcp-server --tools hakuitachi/eu-ted-tender-change-monitor,hakuitachi/uk-tenders-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/france-company-events-monitor,hakuitachi/academic-literature-mcp`
+Local stdio alternative: `codex mcp add apify --env APIFY_TOKEN=$APIFY_TOKEN -- npx -y @apify/actors-mcp-server --tools hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp,hakuitachi/us-federal-contracts-monitor`
 
 The server loads the five Actors as dedicated tools named `hakuitachi--<actor-name>`. The `tools` query parameter is the current documented selector; the older `actors` parameter / `--actors` flag still works and is merged into `tools`.
 

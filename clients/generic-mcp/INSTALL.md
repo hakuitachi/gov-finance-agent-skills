@@ -2,7 +2,7 @@
 
 [`mcp.json`](mcp.json) contains two entries; use one:
 
-- `apify`: Streamable HTTP at `https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/uk-tenders-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/france-company-events-monitor,hakuitachi/academic-literature-mcp`. Replace `<APIFY_TOKEN>` with your token, or use your client's secret/environment mechanism.
+- `apify`: Streamable HTTP at `https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp,hakuitachi/us-federal-contracts-monitor`. Replace `<APIFY_TOKEN>` with your token, or use your client's secret/environment mechanism.
 - `apify-stdio`: local server via `npx -y @apify/actors-mcp-server --tools ...` with `APIFY_TOKEN` in `env` (needs Node.js).
 
 Clients that support MCP OAuth can connect to `https://mcp.apify.com` without a token in the config and sign in on first connection.

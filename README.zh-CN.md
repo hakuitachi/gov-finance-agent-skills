@@ -33,8 +33,9 @@ CSV 中已填写书目信息（paper_id、title、year、venue、doi、found_in�
 | [uk-tenders-monitor](skills/uk-tenders-monitor/SKILL.md) | UK Tenders & Awards Change Monitor *(unlisted)* | 检索英国公告和授标；监测模式下只返回新增或有变化的公告 | Find a Tender Service、Contracts Finder（OCDS） | `actor-start` 0.005 · `tender-notice` 0.005 · `change-event` 0.01 |
 | [sec-form-d-funding](skills/sec-form-d-funding/SKILL.md) | [SEC Form D Startup Funding Monitor](https://apify.com/hakuitachi/sec-form-d-funding-monitor) | 从 Form D 和 Form D/A 得到公司层面的初创融资事件 | SEC EDGAR | `actor-start` 0.005 · `form-d-filing` 0.005 · `form-d-amendment` 0.008 |
 | [france-company-events](skills/france-company-events/SKILL.md) | French Company Registry & BODACC Legal Events Monitor *(unlisted)* | 法国法人事件（设立、出售、破产、清算、账目申报等），可选公司信息补充 | BODACC 开放数据、法国官方企业检索（SIRENE / RNE） | `actor-start` 0.005 · `company-event` 0.005 · `insolvency-event` 0.008 · `company-enriched` 0.008 |
+| — | [US Federal Contracts & SAM.gov Opportunities Monitor](https://apify.com/hakuitachi/us-federal-contracts-monitor) | 无需密钥即可查询 USAspending.gov 已授予的美国联邦合同；用户自带免费 SAM.gov key 时可查询正在招标的公告 | USAspending.gov、SAM.gov | `actor-start` 0.0005 · `contract-record` 0.002 · `change-event` 0.005 · `award-detail-enrichment` 0.003（无结果不收费） |
 
-以上价格于 2026-12-28 通过 Apify 公开接口核对，与英文 README 所列一致，之后可能变化；以 Store 页面为准。平台用量（计算资源）由 Apify 按其自身条款另行计费。
+以上价格于 2027-01-01 通过 Apify 公开接口核对，与英文 README 所列一致，之后可能变化；以 Store 页面为准。平台用量（计算资源）由 Apify 按其自身条款另行计费。
 
 ## 安装步骤
 
@@ -72,14 +73,14 @@ Apify MCP Server 通过文档中的 `tools` 参数，把这五个 Actor 作为�
 下面使用的服务器 URL：
 
 ```text
-https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp
+https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp,hakuitachi/us-federal-contracts-monitor
 ```
 
 ### Claude Code
 
 ```bash
 export APIFY_TOKEN=...   # 你的 token，保存在 shell 环境变量中
-claude mcp add --transport http apify "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp" \
+claude mcp add --transport http apify "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp,hakuitachi/us-federal-contracts-monitor" \
   --header "Authorization: Bearer ${APIFY_TOKEN}"
 ```
 
@@ -90,7 +91,7 @@ claude mcp add --transport http apify "https://mcp.apify.com?tools=hakuitachi/eu
   "mcpServers": {
     "apify": {
       "type": "http",
-      "url": "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp",
+      "url": "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp,hakuitachi/us-federal-contracts-monitor",
       "headers": { "Authorization": "Bearer ${APIFY_TOKEN}" }
     }
   }
@@ -105,7 +106,7 @@ claude mcp add --transport http apify "https://mcp.apify.com?tools=hakuitachi/eu
 {
   "mcpServers": {
     "apify": {
-      "url": "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp",
+      "url": "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp,hakuitachi/us-federal-contracts-monitor",
       "headers": { "Authorization": "Bearer ${env:APIFY_TOKEN}" }
     }
   }
@@ -118,7 +119,7 @@ claude mcp add --transport http apify "https://mcp.apify.com?tools=hakuitachi/eu
 
 ```toml
 [mcp_servers.apify]
-url = "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp"
+url = "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp,hakuitachi/us-federal-contracts-monitor"
 bearer_token_env_var = "APIFY_TOKEN"
 ```
 
@@ -131,7 +132,7 @@ bearer_token_env_var = "APIFY_TOKEN"
   "mcpServers": {
     "apify-stdio": {
       "command": "npx",
-      "args": ["-y", "@apify/actors-mcp-server", "--tools", "hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp"],
+      "args": ["-y", "@apify/actors-mcp-server", "--tools", "hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp,hakuitachi/us-federal-contracts-monitor"],
       "env": { "APIFY_TOKEN": "<APIFY_TOKEN>" }
     }
   }

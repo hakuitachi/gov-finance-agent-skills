@@ -4,7 +4,7 @@
 2. Either run:
 
    ```bash
-   claude mcp add --transport http apify "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/uk-tenders-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/france-company-events-monitor,hakuitachi/academic-literature-mcp" \
+   claude mcp add --transport http apify "https://mcp.apify.com?tools=hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp,hakuitachi/us-federal-contracts-monitor" \
      --header "Authorization: Bearer ${APIFY_TOKEN}"
    ```
 
@@ -12,7 +12,7 @@
 3. Copy the repository's `SKILL.md` and `skills/` folder into `.claude/skills/gov-finance-agent-skills/` (project) or `~/.claude/skills/gov-finance-agent-skills/` (user).
 4. Run `/mcp` in Claude Code and check that `apify` is connected.
 
-Local stdio alternative: `claude mcp add --env APIFY_TOKEN=$APIFY_TOKEN --transport stdio apify -- npx -y @apify/actors-mcp-server --tools hakuitachi/eu-ted-tender-change-monitor,hakuitachi/uk-tenders-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/france-company-events-monitor,hakuitachi/academic-literature-mcp`
+Local stdio alternative: `claude mcp add --env APIFY_TOKEN=$APIFY_TOKEN --transport stdio apify -- npx -y @apify/actors-mcp-server --tools hakuitachi/eu-ted-tender-change-monitor,hakuitachi/sec-form-d-funding-monitor,hakuitachi/academic-literature-mcp,hakuitachi/us-federal-contracts-monitor`
 
 The server loads the five Actors as dedicated tools named `hakuitachi--<actor-name>`. The `tools` query parameter is the current documented selector; the older `actors` parameter / `--actors` flag still works and is merged into `tools`.
 
