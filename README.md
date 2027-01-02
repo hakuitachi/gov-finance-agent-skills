@@ -17,6 +17,8 @@ Every Actor behind these skills reads **official public data sources** (TED Sear
 | [academic-literature-search](skills/academic-literature-search/SKILL.md) | [Academic Literature MCP (OpenAlex + PubMed + arXiv)](https://apify.com/hakuitachi/academic-literature-mcp) | One deduplicated paper list across three catalogs; DOI lookup; recent preprints | OpenAlex, PubMed (NCBI), arXiv | `actor-start` 0.00005 · `tool-call` 0.015 · `literature-report` 0.05 (no result, no charge) |
 | — | [US Federal Contracts & SAM.gov Opportunities Monitor](https://apify.com/hakuitachi/us-federal-contracts-monitor) | Awarded US federal contracts from USAspending.gov without a key, plus active SAM.gov opportunities when the user supplies a free SAM.gov key | USAspending.gov, SAM.gov | `actor-start` 0.0005 · `contract-record` 0.002 · `change-event` 0.005 · `award-detail-enrichment` 0.003 (no results, no charge) |
 
+Related Actor: [USPTO Patent Grants, Applications & Trademark Status Monitor](https://apify.com/hakuitachi/uspto-patent-trademark-monitor?utm_source=github&utm_medium=referral&utm_campaign=gov-finance-agent-skills) — monitor weekly USPTO patent grants by technology classification, patent owner or keyword without an API key. Examples: [uspto-patent-monitor-examples](https://github.com/hakuitachi/uspto-patent-monitor-examples). See [all Actors by this developer](https://apify.com/hakuitachi).
+
 Prices are the live Apify Store pay-per-event prices as of 2027-01-01 and can change; the Store listing is authoritative. Platform usage (compute) is billed separately by Apify under its own terms.
 
 ## One-click install prompt

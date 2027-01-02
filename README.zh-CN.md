@@ -35,6 +35,8 @@ CSV 中已填写书目信息（paper_id、title、year、venue、doi、found_in�
 | [france-company-events](skills/france-company-events/SKILL.md) | French Company Registry & BODACC Legal Events Monitor *(unlisted)* | 法国法人事件（设立、出售、破产、清算、账目申报等），可选公司信息补充 | BODACC 开放数据、法国官方企业检索（SIRENE / RNE） | `actor-start` 0.005 · `company-event` 0.005 · `insolvency-event` 0.008 · `company-enriched` 0.008 |
 | — | [US Federal Contracts & SAM.gov Opportunities Monitor](https://apify.com/hakuitachi/us-federal-contracts-monitor) | 无需密钥即可查询 USAspending.gov 已授予的美国联邦合同；用户自带免费 SAM.gov key 时可查询正在招标的公告 | USAspending.gov、SAM.gov | `actor-start` 0.0005 · `contract-record` 0.002 · `change-event` 0.005 · `award-detail-enrichment` 0.003（无结果不收费） |
 
+相关 Actor：[USPTO 专利与商标监控](https://apify.com/hakuitachi/uspto-patent-trademark-monitor?utm_source=github&utm_medium=referral&utm_campaign=gov-finance-agent-skills) — 无需 API key，可按技术分类、专利权人或关键词监控 USPTO 每周新授权专利。示例：[uspto-patent-monitor-examples](https://github.com/hakuitachi/uspto-patent-monitor-examples)。查看[该开发者的全部 Actor](https://apify.com/hakuitachi)。
+
 以上价格于 2027-01-01 通过 Apify 公开接口核对，与英文 README 所列一致，之后可能变化；以 Store 页面为准。平台用量（计算资源）由 Apify 按其自身条款另行计费。
 
 ## 安装步骤
